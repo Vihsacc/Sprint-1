@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Alerta API - Metaindústria",
+    "description": "Coleção completa de testes para a API de Gestão de Alertas Industriais",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. CRIAR Alerta - Temperatura Crítica (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Temperatura crítica detectada\",\n  \"descricao\": \"Sensor T-01 registrou 98°C, acima do limite máximo de 80°C.\",\n  \"severidade\": \"CRITICA\",\n  \"origem\": \"Sensor T-01\",\n  \"localizacao\": \"Linha de Produção A - Setor 3\",\n  \"tipo\": \"TEMPERATURA\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/alertas", "host": ["{{baseUrl}}"], "path": ["alertas"] }
+      }
+    },
+    {
+      "name": "2. CRIAR Alerta - Pressão Alta (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Pressão acima do limite operacional\",\n  \"descricao\": \"Compressor C-02 registrou 12 bar, limite é 10 bar.\",\n  \"severidade\": \"ALTA\",\n  \"origem\": \"Compressor C-02\",\n  \"localizacao\": \"Sala de Máquinas - Setor 1\",\n  \"tipo\": \"PRESSAO\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/alertas", "host": ["{{baseUrl}}"], "path": ["alertas"] }
+      }
+    },
+    {
+      "name": "3. CRIAR Alerta - Vibração (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Vibração anormal no motor principal\",\n  \"descricao\": \"Motor M-01 apresentando vibração de 150Hz, fora do padrão esperado.\",\n  \"severidade\": \"MEDIA\",\n  \"origem\": \"Motor M-01\",\n  \"localizacao\": \"Linha de Produção B - Setor 2\",\n  \"tipo\": \"VIBRACAO\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/alertas", "host": ["{{baseUrl}}"], "path": ["alertas"] }
+      }
+    },
+    {
+      "name": "4. LISTAR Todos os Alertas (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/alertas", "host": ["{{baseUrl}}"], "path": ["alertas"] }
+      }
+    },
+    {
+      "name": "5. BUSCAR Alerta por ID (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/alertas/1", "host": ["{{baseUrl}}"], "path": ["alertas", "1"] }
+      }
+    },
+    {
+      "name": "6. BUSCAR ID inexistente - 404 (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/alertas/999", "host": ["{{baseUrl}}"], "path": ["alertas", "999"] }
+      }
+    },
+    {
+      "name": "7. ATUALIZAR - Colocar em Análise (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Temperatura crítica detectada\",\n  \"descricao\": \"Sensor T-01 registrou 98°C, acima do limite máximo de 80°C.\",\n  \"severidade\": \"CRITICA\",\n  \"origem\": \"Sensor T-01\",\n  \"localizacao\": \"Linha de Produção A - Setor 3\",\n  \"tipo\": \"TEMPERATURA\",\n  \"status\": \"EM_ANALISE\",\n  \"acaoTomada\": \"Técnico acionado para verificação no local.\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/alertas/1", "host": ["{{baseUrl}}"], "path": ["alertas", "1"] }
+      }
+    },
+    {
+      "name": "8. ATUALIZAR - Resolver Alerta (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Temperatura crítica detectada\",\n  \"descricao\": \"Sensor T-01 registrou 98°C, acima do limite máximo de 80°C.\",\n  \"severidade\": \"CRITICA\",\n  \"origem\": \"Sensor T-01\",\n  \"localizacao\": \"Linha de Produção A - Setor 3\",\n  \"tipo\": \"TEMPERATURA\",\n  \"status\": \"RESOLVIDO\",\n  \"acaoTomada\": \"Sistema de resfriamento acionado. Temperatura normalizada para 72°C.\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/alertas/1", "host": ["{{baseUrl}}"], "path": ["alertas", "1"] }
+      }
+    },
+    {
+      "name": "9. DELETAR Alerta (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/alertas/3", "host": ["{{baseUrl}}"], "path": ["alertas", "3"] }
+      }
+    },
+    {
+      "name": "10. FILTRAR por Status ABERTO (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/alertas/status/ABERTO", "host": ["{{baseUrl}}"], "path": ["alertas", "status", "ABERTO"] }
+      }
+    },
+    {
+      "name": "11. FILTRAR por Severidade CRITICA (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/alertas/severidade/CRITICA", "host": ["{{baseUrl}}"], "path": ["alertas", "severidade", "CRITICA"] }
+      }
+    },
+    {
+      "name": "12. FILTRAR por Tipo TEMPERATURA (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/alertas/tipo/TEMPERATURA", "host": ["{{baseUrl}}"], "path": ["alertas", "tipo", "TEMPERATURA"] }
+      }
+    },
+    {
+      "name": "13. CRIAR com dados inválidos - 400 (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"\",\n  \"descricao\": \"\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/alertas", "host": ["{{baseUrl}}"], "path": ["alertas"] }
+      }
+    }
+  ]
+}
